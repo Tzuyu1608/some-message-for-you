@@ -1,0 +1,431 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #1a1816;
+    color: #f2f2f2;
+}
+
+.container {
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    font-size: 40px;
+}
+
+h1 {
+    margin-bottom: 20px;
+    font-size: 40px;
+    color: #f2f2f2;
+}
+
+p {
+    margin-bottom: 30px;
+    font-size: 16px;
+    line-height: 1.4;
+    color: #a8a8a8;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    font-size: 14px;
+
+    background-color: #1c1c1c;
+    color: #f2f2f2;
+
+    border: 2px solid #444;
+    border-radius: 10px;
+    margin-bottom: 15px;
+
+    outline: none;
+}
+
+input::placeholder {
+    color: #777;
+}
+
+input:focus {
+    border-color: #8b7d6b;
+}
+
+button {
+    width: 100%;
+    padding: 8px;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 17px;
+    cursor: pointer;
+
+    background-color: #8b7d6b;
+    color: #ffffff;
+
+    transition: background-color 0.3s ease,
+                transform 0.2s ease;
+}
+
+button:hover {
+    background-color: #a3927d;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+
+/* ========================================
+   ENVELOPE
+======================================== */
+
+.envelope-container {
+    margin-top: 50px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.envelope {
+    position: relative;
+
+    width: 320px;
+    height: 200px;
+
+    cursor: pointer;
+    perspective: 1000px;
+}
+
+.letter {
+    position: absolute;
+
+    width: 260px;
+    height: 170px;
+
+    background-color: #f4ebdd;
+
+    left: 30px;
+    bottom: 15px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 5px;
+
+    z-index: 1;
+
+    transition:
+        transform 1s ease 0.4s,
+        z-index 0.2s;
+}
+
+.flap {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 55%;
+
+    background-color: #c49a73;
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 100%
+    );
+
+    transform-origin: top center;
+    transform-style: preserve-3d;
+
+    z-index: 4;
+
+    transition: transform 0.8s ease;
+}
+
+.envelope-back {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: #dfbfa0;
+
+    z-index: 0;
+}
+
+.envelope-left {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: #d9af87;
+
+    clip-path: polygon(
+        0 0,
+        50% 50%,
+        0 100%
+    );
+
+    z-index: 3;
+}
+
+.envelope-right {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: #d9af87;
+
+    clip-path: polygon(
+        100% 0,
+        50% 50%,
+        100% 100%
+    );
+
+    z-index: 3;
+}
+
+.envelope-bottom {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: #d9af87;
+
+    clip-path: polygon(
+        0 100%,
+        50% 50%,
+        100% 100%
+    );
+
+    z-index: 2;
+}
+
+.click-text {
+    margin-top: 25px;
+    font-size: 18px;
+    color: #a8a8a8;
+}
+
+
+/* ========================================
+   ENVELOPE ANIMATION
+======================================== */
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .letter {
+    transform: translateY(-120px);
+    z-index: 5;
+}
+
+.envelope.open {
+    cursor: default;
+}
+
+
+/* ========================================
+   MESSAGE PAGE
+======================================== */
+
+.message-container {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+
+    background-color: #1a1816;
+}
+
+.message-paper {
+    width: 90%;
+    max-width: 700px;
+    min-height: 500px;
+
+    background-color: #efe3d0;
+    color: #292929;
+
+    padding: 55px;
+
+    border-radius: 12px;
+
+    opacity: 0;
+
+    transform: translateY(55px);
+
+    animation: showLetter 1s ease forwards;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes showLetter {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message-paper h1 {
+    font-size: 26px;
+    margin-bottom: 25px;
+
+    color: #292929;
+}
+
+.message-paper p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+
+    color: #292929;
+}
+
+.message-paper img {
+    width: 100%;
+    max-width: 500px;
+
+    display: block;
+
+    margin: 25px auto;
+
+    border-radius: 12px;
+}
+
+
+/* ========================================
+   MESSAGE SCROLL ANIMATION
+======================================== */
+
+.message-paper p,
+.memory-photo {
+    width: 90%;
+    max-width: 500px;
+
+    display: block;
+
+    margin: 40px auto;
+
+    border-radius: 12px;
+
+    opacity: 0;
+
+    transform: translateY(30px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.message-paper p.show,
+.memory-photo.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ========================================
+   MEMORIES TITLE
+======================================== */
+
+.memories-title {
+    text-align: center;
+
+    margin: 70px 0 40px;
+
+    opacity: 0;
+
+    transform: translateY(30px);
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+}
+
+.memories-title.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.memories-title h2 {
+    position: relative;
+
+    display: inline-block;
+
+    font-size: 25px;
+    font-weight: normal;
+
+    padding-bottom: 10px;
+
+    color: #292929;
+
+    opacity: 0;
+}
+
+.memories-title h2::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background-color: #333;
+
+    transform:
+        translateX(-50%)
+        scaleX(0);
+
+    transform-origin: center;
+
+    transition:
+        transform 1s ease 0.7s;
+}
+
+.memories-title.show h2::after {
+    transform:
+        translateX(-50%)
+        scaleX(1);
+}
+
+.memories-title.show h2 {
+    animation:
+        memoriesText 1.2s ease forwards;
+}
+
+@keyframes memoriesText {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
